@@ -186,6 +186,15 @@ body {
   padding: 16px;
   margin-bottom: 28px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.event:hover,
+.event:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+  outline: none;
 }
 
 /* 세로선 위에 찍히는 동그란 점(시점 표시). */
@@ -206,6 +215,60 @@ body {
   flex: 0 0 110px;               /* 너비 110px 고정 */
   height: 110px;
   border-radius: 10px;
+}
+
+/* 모달 오버레이와 카드 */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(19, 19, 19, 0.55);
+  padding: 20px;
+  z-index: 50;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal {
+  width: min(520px, 100%);
+  background: var(--surface);
+  border-radius: 18px;
+  padding: 28px 28px 24px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+
+.modal-title {
+  margin: 0 0 12px;
+  font-size: 1.7rem;
+  color: var(--accent);
+}
+
+.modal-description,
+.modal-extra {
+  color: var(--text);
+  margin: 0 0 12px;
+  line-height: 1.8;
+}
+
+.modal-extra {
+  color: var(--muted);
+  font-size: 0.95rem;
 }
 
 /* 사건 본문(연도/제목/설명) */

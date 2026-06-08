@@ -82,7 +82,7 @@
            <article> 는 그 자체로 의미가 통하는 독립 콘텐츠.
            구조: [사진] + [연도 + 제목 + 설명]
       ---------------------------------------------------------- -->
-      <article class="event">
+      <article class="event" role="button" tabindex="0" data-event-id="birth">
         <!-- 이 사건의 사진(placeholder). 실제 사진은 위와 같은 방식으로 교체. -->
         <div class="event-photo"><span class="photo-label">사진</span></div>
 
@@ -97,7 +97,7 @@
         </div>
       </article>
 
-      <article class="event">
+      <article class="event" role="button" tabindex="0" data-event-id="apprentice">
         <div class="event-photo"><span class="photo-label">사진</span></div>
         <div class="event-body">
           <span class="event-year">1466</span>
@@ -109,7 +109,7 @@
         </div>
       </article>
 
-      <article class="event">
+      <article class="event" role="button" tabindex="0" data-event-id="milan">
         <div class="event-photo"><span class="photo-label">사진</span></div>
         <div class="event-body">
           <span class="event-year">1482</span>
@@ -121,7 +121,7 @@
         </div>
       </article>
 
-      <article class="event">
+      <article class="event" role="button" tabindex="0" data-event-id="last-supper">
         <div class="event-photo"><span class="photo-label">사진</span></div>
         <div class="event-body">
           <span class="event-year">1495</span>
@@ -133,7 +133,7 @@
         </div>
       </article>
 
-      <article class="event">
+      <article class="event" role="button" tabindex="0" data-event-id="mona-lisa">
         <div class="event-photo"><span class="photo-label">사진</span></div>
         <div class="event-body">
           <span class="event-year">1503</span>
@@ -145,7 +145,7 @@
         </div>
       </article>
 
-      <article class="event">
+      <article class="event" role="button" tabindex="0" data-event-id="death">
         <div class="event-photo"><span class="photo-label">사진</span></div>
         <div class="event-body">
           <span class="event-year">1519</span>
@@ -168,5 +168,16 @@
     <!-- &amp; 는 특수문자 '&' 를 안전하게 표시하는 HTML 엔티티. -->
   </footer>
 
+  <div class="modal-overlay" id="eventModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDescription">
+      <button class="modal-close" id="modalClose" aria-label="닫기">×</button>
+      <span class="event-year" id="modalYear"></span>
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <p class="modal-description" id="modalDescription"></p>
+      <p class="modal-extra" id="modalExtra"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
